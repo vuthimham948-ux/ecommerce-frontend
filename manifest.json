@@ -1,0 +1,13 @@
+{
+    "name": "iPhone Store",
+    "short_name": "iPhone Store",
+    "description": "Premium iPhone shopping online",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#f5f5f7",
+    "theme_color": "#0071e3",
+    "icons": [
+        { "src": "/assets/images/iphone01.jpg", "sizes": "192x192", "type": "image/jpg" },
+        { "src": "/assets/images/iphone01.jpg", "sizes": "512x512", "type": "image/jpg" }
+    ]
+}

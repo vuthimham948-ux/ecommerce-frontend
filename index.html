@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0071e3">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="iPhone Store">
+    <meta name="description" content="Shop the latest iPhone models at the best prices. iPhone 15 Pro, iPhone 15, iPhone 14, and iPhone SE. Authentic products with fast shipping and 24/7 support.">
+    <meta name="keywords" content="iPhone, Apple, iPhone 15, iPhone 14, iPhone SE, buy iPhone, smartphone">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="iPhone Store - Premium iPhone Shopping Online">
+    <meta property="og:description" content="Shop the latest iPhone models at the best prices. Authentic products, fast shipping, 24/7 support.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://iphonestore.com">
+    <meta property="og:image" content="/assets/images/iphone01.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="iPhone Store - Premium iPhone Shopping Online">
+    <meta name="twitter:description" content="Shop the latest iPhone models at the best prices.">
+    <meta name="twitter:image" content="/assets/images/iphone01.jpg">
+    <link rel="manifest" href="/manifest.json">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "iPhone Store",
+        "description": "Premium iPhone shopping online",
+        "url": "https://iphonestore.com",
+        "telephone": "+1-800-123-4567",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "123 Apple Street",
+            "addressLocality": "San Francisco",
+            "addressRegion": "CA",
+            "postalCode": "94102",
+            "addressCountry": "US"
+        },
+        "openingHours": "Mo-Su 00:00-23:59",
+        "priceRange": "$429-$1199"
+    }
+    </script>
+    <title>iPhone Store - Premium iPhone Shopping Online</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/products.css">
+    <link rel="stylesheet" href="/css/cart.css">
+    <link rel="stylesheet" href="/css/pages.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="container header__inner">
+            <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="#" class="header__logo" aria-label="iPhone Store Home">iPhone Store</a>
+            <nav class="header__nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#" class="active" aria-current="page">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#admin" id="adminNavLink" style="display:none;">Admin</a></li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <div class="header__auth" id="headerAuth">
+                    <button class="header__auth-btn" id="loginBtn">Log In</button>
+                    <button class="btn btn--primary btn--sm" id="registerBtn">Sign Up</button>
+                </div>
+                <div class="header__user" id="headerUser" style="display:none;">
+                    <span class="header__user-name" id="userName"></span>
+                    <button class="header__auth-btn" id="logoutBtn">Log Out</button>
+                </div>
+                <button class="header__cart-btn" id="cartToggle" aria-label="Open shopping cart" aria-haspopup="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="header__cart-badge" id="cartCount" aria-label="Cart items">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+        <div class="mobile-nav__header">
+            <span class="mobile-nav__title">Menu</span>
+            <button class="mobile-nav__close" id="mobileNavClose" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-nav__list">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#admin" id="mobileAdminNavLink" style="display:none;">Admin</a></li>
+        </ul>
+    </div>
+
+    <section class="hero" aria-label="Hero banner">
+        <div class="container hero__inner">
+            <h1 class="hero__title">Discover the Latest iPhone</h1>
+            <p class="hero__subtitle">Explore our collection of the newest iPhone models with cutting-edge technology.</p>
+            <a href="#products" class="btn btn--primary">Shop Now</a>
+        </div>
+    </section>
+
+    <section class="products" id="products" aria-label="Products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products__toolbar" role="search" aria-label="Filter and search products">
+                <div class="products__search">
+                    <svg class="products__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" class="products__search-input" id="searchInput" placeholder="Search iPhones..." aria-label="Search products">
+                </div>
+                <div class="products__filters" id="filterButtons" role="group" aria-label="Filter by category">
+                    <button class="products__filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                    <button class="products__filter-btn" data-filter="iphone15" aria-pressed="false">iPhone 15 Series</button>
+                    <button class="products__filter-btn" data-filter="iphone14" aria-pressed="false">iPhone 14 Series</button>
+                    <button class="products__filter-btn" data-filter="iphonese" aria-pressed="false">iPhone SE</button>
+                    <button class="products__filter-btn products__filter-btn--wishlist" data-filter="wishlist" aria-pressed="false">&#9829; Wishlist</button>
+                </div>
+                <select class="products__sort" id="sortSelect" aria-label="Sort products">
+                    <option value="default">Sort: Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+            <div class="products__grid" id="productsGrid" role="list"></div>
+            <div class="products__empty" id="productsEmpty" style="display:none;" role="status">
+                <p>No products found matching your criteria.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="orders" id="orders" aria-label="Order history" style="display:none;">
+        <div class="container">
+            <h2 class="section-title">Order History</h2>
+            <div class="orders__list" id="ordersList"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about" aria-label="About us">
+        <div class="container">
+            <h2 class="section-title">About Us</h2>
+            <div class="about__content">
+                <div class="about__text">
+                    <h3>Your Premium iPhone Destination</h3>
+                    <p>At iPhone Store, we're passionate about bringing you the latest and greatest iPhone technology. Since our founding, we've been dedicated to providing authentic Apple products with exceptional customer service.</p>
+                    <p>Every iPhone in our collection is genuine, factory-unlocked, and backed by Apple's standard warranty. We partner directly with authorized distributors to ensure you receive only the best.</p>
+                </div>
+                <div class="about__features">
+                    <div class="about__feature">
+                        <div class="about__feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <h4>Authentic Products</h4>
+                        <p>100% genuine Apple iPhones with official warranty.</p>
+                    </div>
+                    <div class="about__feature">
+                        <div class="about__feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+                        <h4>Fast Shipping</h4>
+                        <p>Free express delivery on all orders. Track your shipment in real-time.</p>
+                    </div>
+                    <div class="about__feature">
+                        <div class="about__feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                        <h4>24/7 Support</h4>
+                        <p>Dedicated customer service team ready to help you anytime.</p>
+                    </div>
+                    <div class="about__feature">
+                        <div class="about__feature-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+                        <h4>Easy Returns</h4>
+                        <p>30-day hassle-free return policy. No questions asked.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact" aria-label="Contact us">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact__inner">
+                <div class="contact__info">
+                    <div class="contact__info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>123 Apple Street, San Francisco, CA 94102</span></div>
+                    <div class="contact__info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+1 (800) 123-4567</span></div>
+                    <div class="contact__info-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>hello@iphonestore.com</span></div>
+                </div>
+                <form class="contact__form" id="contactForm">
+                    <div class="contact__form-row"><input type="text" class="contact__form-input" placeholder="Your Name" required><input type="email" class="contact__form-input" placeholder="Your Email" required></div>
+                    <input type="text" class="contact__form-input" placeholder="Subject">
+                    <textarea class="contact__form-input contact__form-textarea" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn--primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin" id="admin" aria-label="Admin dashboard" style="display:none;">
+        <div class="container">
+            <h2 class="section-title">Admin Dashboard</h2>
+            <div class="admin__tabs" role="tablist">
+                <button class="admin__tab active" data-tab="adminProducts" role="tab" aria-selected="true">Products</button>
+                <button class="admin__tab" data-tab="adminOrders" role="tab" aria-selected="false">Orders</button>
+            </div>
+            <div class="admin__panel active" id="adminProducts">
+                <div class="admin__header">
+                    <h3>Products</h3>
+                    <button class="btn btn--primary btn--sm" id="addProductBtn">+ Add Product</button>
+                </div>
+                <div class="admin__table-wrap">
+                    <table class="admin__table" id="adminProductsTable">
+                        <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Stock</th><th>Actions</th></tr></thead>
+                        <tbody id="adminProductsBody"></tbody>
+                    </table>
+                </div>
+                <div class="admin__empty" id="adminProductsEmpty">No products yet.</div>
+            </div>
+            <div class="admin__panel" id="adminOrders">
+                <div class="admin__header"><h3>Orders</h3></div>
+                <div class="admin__table-wrap">
+                    <table class="admin__table" id="adminOrdersTable">
+                        <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="adminOrdersBody"></tbody>
+                    </table>
+                </div>
+                <div class="admin__empty" id="adminOrdersEmpty">No orders yet.</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="admin__form-overlay" id="productFormOverlay">
+        <div class="admin__form-modal">
+            <h3 id="productFormTitle">Add Product</h3>
+            <form class="admin__form" id="productForm">
+                <input type="hidden" id="editProductId">
+                <div class="admin__form-row"><div><label class="admin__form-label">Name</label><input type="text" class="admin__form-input" id="pfName" required></div><div><label class="admin__form-label">Price</label><input type="number" step="0.01" class="admin__form-input" id="pfPrice" required></div></div>
+                <div><label class="admin__form-label">Description</label><textarea class="admin__form-input admin__form-textarea" id="pfDesc" rows="3"></textarea></div>
+                <div class="admin__form-row"><div><label class="admin__form-label">Image URL</label><input type="text" class="admin__form-input" id="pfImage"></div><div><label class="admin__form-label">Category</label><select class="admin__form-input" id="pfCategory"><option value="iphone15">iPhone 15 Series</option><option value="iphone14">iPhone 14 Series</option><option value="iphonese">iPhone SE</option></select></div></div>
+                <div class="admin__form-row"><div><label class="admin__form-label">Stock</label><input type="number" class="admin__form-input" id="pfStock" value="10"></div></div>
+                <div class="admin__form-actions"><button type="button" class="btn btn--secondary" id="cancelProductForm">Cancel</button><button type="submit" class="btn btn--primary" id="saveProductBtn">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <aside class="cart-sidebar" id="cartSidebar" role="dialog" aria-label="Shopping cart" aria-hidden="true">
+        <div class="cart-sidebar__header">
+            <h2>Shopping Cart</h2>
+            <button class="cart-sidebar__close" id="cartClose" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-sidebar__items" id="cartItems">
+            <p class="cart-sidebar__empty">Your cart is empty.</p>
+        </div>
+        <div class="cart-sidebar__footer">
+            <div class="cart-sidebar__coupon">
+                <input type="text" class="cart-sidebar__coupon-input" id="couponInput" placeholder="Coupon code" aria-label="Enter coupon code">
+                <button class="cart-sidebar__coupon-apply" id="couponApply">Apply</button>
+            </div>
+            <div class="cart-sidebar__coupon-msg" id="couponMsg"></div>
+            <div class="cart-sidebar__subtotal" id="cartSubtotal"><span>Subtotal</span><span>$0.00</span></div>
+            <div class="cart-sidebar__total"><span>Total</span><span class="cart-sidebar__total-amount" id="cartTotal">$0.00</span></div>
+            <button class="btn btn--primary btn--block" id="checkoutBtn">Checkout</button>
+        </div>
+    </aside>
+
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+    <div class="modal" id="productModal" role="dialog" aria-label="Product details" aria-hidden="true">
+        <div class="modal__backdrop" id="productModalBackdrop" tabindex="-1"></div>
+        <div class="modal__content modal__content--product" role="document">
+            <button class="modal__close" id="productModalClose" aria-label="Close product details">&times;</button>
+            <div class="modal__body" id="productModalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal" role="dialog" aria-label="Checkout" aria-hidden="true">
+        <div class="modal__backdrop" id="checkoutModalBackdrop" tabindex="-1"></div>
+        <div class="modal__content modal__content--checkout" role="document">
+            <button class="modal__close" id="checkoutModalClose" aria-label="Close checkout">&times;</button>
+            <h2 class="checkout__heading">Checkout</h2>
+            <div class="checkout" id="checkoutBody"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal" role="dialog" aria-label="Log in" aria-hidden="true">
+        <div class="modal__backdrop" id="loginModalBackdrop" tabindex="-1"></div>
+        <div class="modal__content modal__content--auth" role="document">
+            <button class="modal__close" id="loginModalClose" aria-label="Close">&times;</button>
+            <div class="auth">
+                <h2>Welcome Back</h2>
+                <p>Log in to your account to view orders.</p>
+                <form class="auth__form" id="loginForm">
+                    <input type="email" class="auth__input" placeholder="Email" required autocomplete="email">
+                    <input type="password" class="auth__input" placeholder="Password" required autocomplete="current-password">
+                    <div class="auth__error" id="loginError"></div>
+                    <button type="submit" class="btn btn--primary btn--block">Log In</button>
+                </form>
+                <div class="auth__divider"><span>or continue with</span></div>
+                <div class="g_id_signin" id="googleLoginBtn"></div>
+                <p class="auth__switch">Don't have an account? <a id="switchToRegister">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal" role="dialog" aria-label="Sign up" aria-hidden="true">
+        <div class="modal__backdrop" id="registerModalBackdrop" tabindex="-1"></div>
+        <div class="modal__content modal__content--auth" role="document">
+            <button class="modal__close" id="registerModalClose" aria-label="Close">&times;</button>
+            <div class="auth">
+                <h2>Create Account</h2>
+                <p>Sign up to start shopping and track orders.</p>
+                <form class="auth__form" id="registerForm">
+                    <input type="text" class="auth__input" placeholder="Full Name" required autocomplete="name">
+                    <input type="email" class="auth__input" placeholder="Email" required autocomplete="email">
+                    <input type="password" class="auth__input" placeholder="Password" required minlength="6" autocomplete="new-password">
+                    <div class="auth__error" id="registerError"></div>
+                    <button type="submit" class="btn btn--primary btn--block">Sign Up</button>
+                </form>
+                <div class="auth__divider"><span>or continue with</span></div>
+                <div class="g_id_signin" id="googleRegisterBtn"></div>
+                <p class="auth__switch">Already have an account? <a id="switchToLogin">Log In</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" aria-hidden="true">
+        <div class="loading-spinner" role="status"><span class="sr-only">Loading...</span></div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <p>&copy; 2025 iPhone Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="/js/utils.js"></script>
+    <script src="/js/products.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js').catch(function () {});
+            });
+        }
+    </script>
+</body>
+</html>
